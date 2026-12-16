@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/sora";
+
+/* ============================================================
+   MarketHub design system
+   - brand:  electric violet  -> fuchsia -> coral gradient accents
+   - stone:  cool "ink" neutrals (re-mapped below for dark mode)
+   ============================================================ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora Variable", "Inter Variable", ui-sans-serif, sans-serif;
+
+  --color-brand-50: #f5f2ff;
+  --color-brand-100: #ece6ff;
+  --color-brand-200: #dbd0ff;
+  --color-brand-300: #c0aeff;
+  --color-brand-400: #a38aff;
+  --color-brand-500: #8a63fb;
+  --color-brand-600: #7440f2;
+  --color-brand-700: #6430dc;
+  --color-brand-800: #5227b4;
+  --color-brand-900: #432291;
+  --color-brand-950: #261456;
+
+  /* cool ink neutrals */
+  --color-stone-50: #f7f7fd;
+  --color-stone-100: #f0f0f9;
+  --color-stone-200: #e3e3f1;
+  --color-stone-300: #cfd0e4;
+  --color-stone-400: #9fa1c2;
+  --color-stone-500: #6f7296;
+  --color-stone-600: #52557c;
+  --color-stone-700: #3b3e62;
+  --color-stone-800: #26284b;
+  --color-stone-900: #171933;
+  --color-stone-950: #0d0e23;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite reverse;
+  --animate-blob: blob 18s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); } 50% { transform: translateY(-14px) rotate(var(--tilt, 0deg)); } }
+  @keyframes blob { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(40px, -30px) scale(1.12); } 66% { transform: translate(-30px, 30px) scale(0.92); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+}
+
+/* ---------- dark mode: re-map the neutral scale (no per-class dark: variants needed) ---------- */
+:root.dark {
+  color-scheme: dark;
+  --color-white: #151731;
+  --color-stone-50: #0b0c1d;
+  --color-stone-100: #13152b;
+  --color-stone-200: #232644;
+  --color-stone-300: #34385f;
+  --color-stone-400: #6c7098;
+  --color-stone-500: #8d91b8;
+  --color-stone-600: #b2b5d6;
+  --color-stone-700: #cfd1ea;
+  --color-stone-800: #e4e5f6;
+  --color-stone-900: #f2f2fc;
+  --color-stone-950: #ffffff;
+  --color-brand-50: #221a4d;
+  --color-brand-100: #2d2266;
+  --color-brand-200: #3c2d86;
+  --color-brand-600: #a78bfa;
+  --color-brand-700: #9b7bff;
+  --color-brand-800: #c4b0ff;
+  --color-emerald-100: #12372c;
+  --color-emerald-800: #6ee7b7;
+  --color-amber-100: #3d2e0e;
+  --color-amber-800: #fcd34d;
+  --color-rose-100: #3f1623;
+  --color-rose-800: #fda4af;
+  --color-sky-100: #10304a;
+  --color-sky-800: #7dd3fc;
+  --color-violet-100: #2d2266;
+  --color-violet-800: #c4b0ff;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-stone-50 text-stone-800 antialiased;
+    background-image:
+      radial-gradient(60rem 36rem at 95% -8%, color-mix(in oklab, var(--color-brand-400) 22%, transparent), transparent 70%),
+      radial-gradient(46rem 30rem at -8% 6%, color-mix(in oklab, var(--color-fuchsia-400) 14%, transparent), transparent 70%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+  ::selection { background: var(--color-brand-300); color: #1a0d4a; }
+  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+}
+
+/* ---------- components ---------- */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+}
+@utility btn-primary {
+  @apply btn bg-gradient-to-r from-violet-600 via-brand-600 to-fuchsia-600 text-white shadow-lg shadow-violet-500/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/35 hover:brightness-110;
+}
+@utility btn-outline {
+  @apply btn border border-stone-300 bg-white/70 text-stone-700 backdrop-blur hover:border-brand-400 hover:bg-white hover:text-brand-700;
+}
+@utility btn-danger {
+  @apply btn bg-gradient-to-r from-rose-600 to-orange-500 text-white shadow-lg shadow-rose-500/25 hover:brightness-110;
+}
+@utility btn-sm {
+  @apply rounded-lg px-3 py-1.5 text-xs;
+}
+@utility input {
+  @apply w-full rounded-xl border border-stone-300 bg-white/80 px-3.5 py-2.5 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/15;
+}
+@utility label {
+  @apply mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-stone-500;
+}
+@utility card {
+  @apply rounded-2xl border border-stone-200/80 bg-white/90 shadow-sm shadow-stone-900/[0.03] backdrop-blur;
+}
+@utility glass {
+  @apply border border-white/30 bg-white/70 backdrop-blur-xl;
+}
+@utility gradient-text {
+  @apply bg-gradient-to-r from-violet-500 via-fuchsia-500 to-orange-400 bg-clip-text text-transparent;
+}
+@utility skeleton {
+  @apply animate-shimmer rounded-xl bg-[linear-gradient(110deg,var(--color-stone-200)_30%,var(--color-stone-100)_50%,var(--color-stone-200)_70%)] bg-[length:200%_100%];
+}
+@utility mesh-dark {
+  background-color: #0b0a24;
+  background-image:
+    radial-gradient(40rem 28rem at 85% 0%, rgba(139, 92, 246, 0.45), transparent 65%),
+    radial-gradient(34rem 24rem at 10% 100%, rgba(217, 70, 239, 0.30), transparent 65%),
+    radial-gradient(26rem 20rem at 60% 110%, rgba(251, 146, 60, 0.25), transparent 65%);
+}
+.grid-lines {
+  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 75%);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
