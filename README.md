@@ -84,7 +84,7 @@ markethub/
 **Requirements:** PHP 8.1+ with `pdo_mysql`, MySQL 8 / MariaDB 10.4+, Node.js 18+ (XAMPP or Laragon include PHP + MySQL).
 
 ```bash
-git clone https://github.com/<your-username>/markethub.git
+git clone https://github.com/alaa-kadari/markethub.git
 cd markethub
 ```
 
